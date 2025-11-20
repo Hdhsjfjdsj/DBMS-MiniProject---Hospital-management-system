@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-4 text-center mb-4">🏥 Hospital Management System</h1>
+            <p class="lead text-center text-muted mb-5">Complete patient, doctor, and facility management solution
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Features Row -->
+    <div class="row">
+        <!-- Patients Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">👥 Patients</h5>
+                        <span class="badge bg-light text-primary fs-6">{{ patients_count if patients_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage patient records, admissions, and medical history</p>
+                    <div class="d-grid gap-2">
+                        <a href="/patients" class="btn btn-light btn-sm">View All Patients</a>
+                        <a href="/patients/add" class="btn btn-outline-light btn-sm">Add New Patient</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">🩺 Doctors</h5>
+                        <span class="badge bg-light text-success fs-6">{{ doctors_count if doctors_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage doctor information and specialties</p>
+                    <div class="d-grid gap-2">
+                        <a href="/doctors" class="btn btn-light btn-sm">View All Doctors</a>
+                        <a href="/doctors/add" class="btn btn-outline-light btn-sm">Add New Doctor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bills Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-info h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">💰 Bills</h5>
+                        <span class="badge bg-light text-info fs-6">{{ bills_count if bills_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage patient billing and financial records</p>
+                    <div class="d-grid gap-2">
+                        <a href="/bills" class="btn btn-light btn-sm">View All Bills</a>
+                        <a href="/bills/add" class="btn btn-outline-light btn-sm">Add New Bill</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medicines Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-warning h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">💊 Medicines</h5>
+                        <span class="badge bg-light text-warning fs-6">{{ medicines_count if medicines_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage medicine inventory and prescriptions</p>
+                    <div class="d-grid gap-2">
+                        <a href="/medicines" class="btn btn-light btn-sm">View Medicines</a>
+                        <a href="/medicines/add" class="btn btn-outline-light btn-sm">Add Medicine</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="row">
+        <!-- Prescriptions Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-secondary h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">📋 Prescriptions</h5>
+                        <span class="badge bg-light text-secondary fs-6">{{ prescriptions_count if prescriptions_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage patient prescriptions and medications</p>
+                    <div class="d-grid gap-2">
+                        <a href="/prescriptions" class="btn btn-light btn-sm">View Prescriptions</a>
+                        <a href="/prescriptions/add" class="btn btn-outline-light btn-sm">Add Prescription</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rooms Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-dark h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">🏠 Rooms</h5>
+                        <span class="badge bg-light text-dark fs-6">{{ rooms_count if rooms_count else '0' }}</span>
+                    </div>
+                    <p class="card-text">Manage room assignments and capacity</p>
+                    <div class="d-grid gap-2">
+                        <a href="/rooms" class="btn btn-light btn-sm">View Rooms</a>
+                        <a href="/rooms/assign" class="btn btn-outline-light btn-sm">Assign Room</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Features Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-danger h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">⚡ Advanced</h5>
+                        <span class="badge bg-light text-danger fs-6">New</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="/monthly_revenue" class="btn btn-outline-light btn-sm">Revenue Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Utilities Card -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-purple h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title">🔧 System</h5>
+                        <span class="badge bg-light text-purple fs-6">Tools</span>
+                    </div>
+                    <p class="card-text">System utilities and maintenance</p>
+                    <div class="d-grid gap-2">
+                        <a href="/debug" class="btn btn-light btn-sm">Debug Info</a>
+                        <a href="/add_complete_data" class="btn btn-outline-light btn-sm">Reset Data</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Row -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">🚀 Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-2 text-center">
+                            <a href="/patients/add" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                                <i class="fas fa-user-plus"></i><br>
+                                Add Patient
+                            </a>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <a href="/prescriptions/add" class="btn btn-outline-secondary btn-sm w-100 mb-2">
+                                <i class="fas fa-prescription"></i><br>
+                                New Prescription
+                            </a>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <a href="/bills/add" class="btn btn-outline-info btn-sm w-100 mb-2">
+                                <i class="fas fa-file-invoice-dollar"></i><br>
+                                Create Bill
+                            </a>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <a href="/rooms/assign" class="btn btn-outline-dark btn-sm w-100 mb-2">
+                                <i class="fas fa-bed"></i><br>
+                                Assign Room
+                            </a>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <a href="/monthly_revenue" class="btn btn-outline-success btn-sm w-100 mb-2">
+                                <i class="fas fa-chart-line"></i><br>
+                                Revenue Report
+                            </a>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <a href="/debug" class="btn btn-outline-warning btn-sm w-100 mb-2">
+                                <i class="fas fa-bug"></i><br>
+                                System Check
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Row -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">📊 System Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-primary">{{ patients_count if patients_count else '0' }}</h3>
+                                <small class="text-muted">Total Patients</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-success">{{ doctors_count if doctors_count else '0' }}</h3>
+                                <small class="text-muted">Doctors</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-info">{{ bills_count if bills_count else '0' }}</h3>
+                                <small class="text-muted">Bills</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-warning">{{ medicines_count if medicines_count else '0' }}</h3>
+                                <small class="text-muted">Medicines</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-secondary">{{ prescriptions_count if prescriptions_count else '0' }}</h3>
+                                <small class="text-muted">Prescriptions</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="border rounded p-3">
+                                <h3 class="text-dark">{{ rooms_count if rooms_count else '0' }}</h3>
+                                <small class="text-muted">Rooms</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Functions & Procedures Row -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">⚙️ Database Functions & Procedures</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 text-center">
+                            <a href="/calc_age/1990-01-01" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                                <i class="fas fa-calendar-alt"></i><br>
+                                Calculate Age
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/patient_full_name/1" class="btn btn-outline-secondary btn-sm w-100 mb-2">
+                                <i class="fas fa-user"></i><br>
+                                Patient Full Name
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/patient_total_bill/1" class="btn btn-outline-info btn-sm w-100 mb-2">
+                                <i class="fas fa-file-invoice-dollar"></i><br>
+                                Patient Total Bill
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/patient_summary/1" class="btn btn-outline-success btn-sm w-100 mb-2">
+                                <i class="fas fa-user-md"></i><br>
+                                Patient Summary
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/monthly_revenue/11/2025" class="btn btn-outline-warning btn-sm w-100 mb-2">
+                                <i class="fas fa-chart-line"></i><br>
+                                Monthly Revenue
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/discharge_summary/1" class="btn btn-outline-danger btn-sm w-100 mb-2">
+                                <i class="fas fa-procedures"></i><br>
+                                Discharge Summary
+                            </a>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <a href="/patient_prescription_history/1" class="btn btn-outline-dark btn-sm w-100 mb-2">
+                                <i class="fas fa-prescription-bottle-alt"></i><br>
+                                Prescription History
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.badge {
+    font-size: 0.8rem !important;
+}
+
+.display-4 {
+    background: linear-gradient(45deg, #007bff, #6f42c1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-purple {
+    background-color: #6f42c1 !important;
+}
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<script>
+// Add some interactive features
+document.addEventListener('DOMContentLoaded', function() {
+    // Add click animations to cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+    
+    // Update current time
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('currentTime').textContent = now.toLocaleString();
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+});
+</script>
+{% endblock %}

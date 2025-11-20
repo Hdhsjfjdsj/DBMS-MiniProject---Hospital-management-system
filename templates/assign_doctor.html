@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Assign Doctor to Patient (auto)</h2>
+  <p>This will call the stored procedure <code>assign_doctor(new_pid, dept_name)</code> which selects a doctor in the chosen department with the lowest workload.</p>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="pid" class="form-label">Patient</label>
+      <select id="pid" name="pid" class="form-control" required>
+        <option value="">Select patient</option>
+        {% for p in patients %}
+          <option value="{{ p.PID }}">{{ p.FirstName }} {{ p.LastName }} ({{ p.PID }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="dept" class="form-label">Department</label>
+      <select id="dept" name="dept" class="form-control" required>
+        <option value="">Select department</option>
+        {% for d in depts %}
+          <option value="{{ d }}">{{ d }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Assign</button>
+    <a class="btn btn-secondary" href="/patientdoctor">Cancel</a>
+  </form>
+{% endblock %}

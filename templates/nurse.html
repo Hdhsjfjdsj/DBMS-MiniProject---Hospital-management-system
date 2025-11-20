@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Nurses</h2>
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead><tr>{% for k in rows[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No nurses found.</p>
+  {% endif %}
+  <a href="/">Back to dashboard</a>
+{% endblock %}

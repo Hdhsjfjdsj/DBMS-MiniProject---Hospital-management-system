@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Doctor Management</h2>
+    <a href="/doctors/add" class="btn btn-primary">Add New Doctor</a>
+</div>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Qualification</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.EID }}</td>
+            <td>{{ doctor.FirstName }}</td>
+            <td>{{ doctor.LastName }}</td>
+            <td>{{ doctor.Sex }}</td>
+            <td>{{ doctor.Dept if doctor.Dept else 'N/A' }}</td>
+            <td>{{ doctor.Qualification }}</td>
+            <td>
+                <a href="/doctors/delete/{{ doctor.EID }}" class="btn btn-sm btn-danger" 
+                   onclick="return confirm('Are you sure you want to delete this doctor?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

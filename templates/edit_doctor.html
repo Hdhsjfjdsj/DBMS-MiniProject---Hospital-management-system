@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Edit Doctor</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="first_name" class="form-label">First Name</label>
+      <input id="first_name" name="first_name" class="form-control" value="{{ doctor.FirstName }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="last_name" class="form-label">Last Name</label>
+      <input id="last_name" name="last_name" class="form-control" value="{{ doctor.LastName }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="sex" class="form-label">Sex</label>
+      <select id="sex" name="sex" class="form-control">
+        <option value="M" {% if doctor.Sex=='M' %}selected{% endif %}>M</option>
+        <option value="F" {% if doctor.Sex=='F' %}selected{% endif %}>F</option>
+        <option value="O" {% if doctor.Sex=='O' %}selected{% endif %}>O</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="dept" class="form-label">Department</label>
+      <input id="dept" name="dept" class="form-control" value="{{ doctor.Dept }}">
+    </div>
+    <div class="mb-3">
+      <label for="qualification" class="form-label">Qualification</label>
+      <input id="qualification" name="qualification" class="form-control" value="{{ doctor.Qualification }}">
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="/doctors">Cancel</a>
+  </form>
+{% endblock %}

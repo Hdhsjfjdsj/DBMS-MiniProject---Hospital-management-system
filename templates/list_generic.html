@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>{{ title }}</h2>
+  {% if actions.add is defined %}
+    <div class="mb-3">
+      <a class="btn btn-primary" href="{{ actions.add }}">Add</a>
+    </div>
+  {% endif %}
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead>
+          <tr>
+            {% for k in rows[0].keys() %}
+              <th>{{ k }}</th>
+            {% endfor %}
+            {% if actions.edit_url is defined or actions.delete_url is defined %}
+              <th>Actions</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              {% for v in r.values() %}
+                <td>{{ v if v is not none else '-' }}</td>
+              {% endfor %}
+              {% if actions.edit_url is defined or actions.delete_url is defined %}
+                <td>
+                  {% if actions.edit_url is defined and actions.edit_field in r %}
+                    {% set edit_link = actions.edit_url|replace('{id}', (r[actions.edit_field]|string)) %}
+                    <a class="btn btn-sm btn-secondary" href="{{ edit_link }}">Edit</a>
+                  {% endif %}
+                  {% if actions.delete_url is defined and actions.delete_field in r %}
+                    {% set delete_link = actions.delete_url|replace('{id}', (r[actions.delete_field]|string)) %}
+                    <a class="btn btn-sm btn-danger" href="{{ delete_link }}" onclick="return confirm('Are you sure?')">Delete</a>
+                  {% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No rows found for this table.</p>
+  {% endif %}
+  <a href="/">Back to dashboard</a>
+{% endblock %}

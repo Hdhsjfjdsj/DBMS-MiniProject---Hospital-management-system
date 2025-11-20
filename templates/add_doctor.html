@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Add New Doctor</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="eid" class="form-label">Employee ID</label>
+                <input type="number" class="form-control" id="eid" name="eid" required>
+            </div>
+            <div class="mb-3">
+                <label for="first_name" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="first_name" name="first_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="last_name" class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="last_name" name="last_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="sex" class="form-label">Gender</label>
+                <select class="form-control" id="sex" name="sex" required>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="O">Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="dept" class="form-label">Department</label>
+                <input type="text" class="form-control" id="dept" name="dept" required>
+            </div>
+            <div class="mb-3">
+                <label for="qualification" class="form-label">Qualification</label>
+                <input type="text" class="form-control" id="qualification" name="qualification" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Doctor</button>
+            <a href="/doctors" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

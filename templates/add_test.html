@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Add Test</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="testid" class="form-label">Test ID</label>
+      <input type="number" class="form-control" id="testid" name="testid" required>
+    </div>
+    <div class="mb-3">
+      <label for="type" class="form-label">Type</label>
+      <input type="text" class="form-control" id="type" name="type">
+    </div>
+    <div class="mb-3">
+      <label for="result" class="form-label">Result</label>
+      <textarea class="form-control" id="result" name="result"></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="pid" class="form-label">Patient (optional)</label>
+      <select class="form-control" id="pid" name="pid">
+        <option value="">-- None --</option>
+        {% if patients is defined and patients %}
+          {% for p in patients %}
+            <option value="{{ p.PID }}">{{ p.FirstName }} {{ p.LastName }} ({{ p.PID }})</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+    </div>
+  <button type="submit" class="btn btn-primary">Add Test</button>
+    <a class="btn btn-secondary" href="/tests">Cancel</a>
+  </form>
+{% endblock %}

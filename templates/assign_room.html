@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Assign Room to Patient</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="r_no" class="form-label">Room</label>
+                <select class="form-control" id="r_no" name="r_no" required>
+                    <option value="">Select Room</option>
+                    {% for room in rooms %}
+                    <option value="{{ room.R_No }}">Room {{ room.R_No }} - {{ room.Type }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="pid" class="form-label">Patient</label>
+                <select class="form-control" id="pid" name="pid" required>
+                    <option value="">Select Patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.PID }}">{{ patient.FirstName }} {{ patient.LastName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="assigned_date" class="form-label">Assigned Date</label>
+                <input type="date" class="form-control" id="assigned_date" name="assigned_date" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Assign Room</button>
+            <a href="/rooms" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

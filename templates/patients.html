@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Patient Management</h2>
+    <a href="/patients/add" class="btn btn-primary">Add New Patient</a>
+</div>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Date of Birth</th>
+            <th>Age</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.PID }}</td>
+            <td>{{ patient.FirstName }}</td>
+            <td>{{ patient.LastName }}</td>
+            <td>{{ patient.DOB if patient.DOB else 'N/A' }}</td>
+            <td>{{ patient.Age if patient.Age else 'N/A' }}</td>
+            <td>
+                     <a href="/patients/edit/{{ patient.PID }}" class="btn btn-sm btn-warning">Edit</a>
+                     <a href="/patients/delete/{{ patient.PID }}" class="btn btn-sm btn-danger" 
+                         onclick="return confirm('Are you sure you want to delete this patient?')">Delete</a>
+                     <a href="/patient_summary/{{ patient.PID }}" class="btn btn-sm btn-info">Summary</a>
+                     <a href="/patient_bills/{{ patient.PID }}" class="btn btn-sm btn-secondary">Bills</a>
+                     <a href="/patient_prescription_history/{{ patient.PID }}" class="btn btn-sm btn-dark">History</a>
+                     <a href="/discharge_patient/{{ patient.PID }}" class="btn btn-sm btn-success" onclick="return confirm('Confirm discharge for patient {{ patient.PID }}?')">Discharge</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

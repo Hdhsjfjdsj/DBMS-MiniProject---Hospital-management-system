@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Employees</h2>
+  <div class="mb-3">
+    <a class="btn btn-primary" href="/employees/add">Add Employee</a>
+  </div>
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead class="thead-light">
+          <tr>
+            {% for k in rows[0].keys() %}
+              <th>{{ k }}</th>
+            {% endfor %}
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              {% for v in r.values() %}
+                <td>{{ v }}</td>
+              {% endfor %}
+              <td>
+                <a class="btn btn-sm btn-secondary" href="/employees/edit/{{ r.EID }}">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/employees/delete/{{ r.EID }}" onclick="return confirm('Delete employee {{ r.EID }}?')">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No employees found.</p>
+  {% endif %}
+  <a href="/">Back to dashboard</a>
+{% endblock %}

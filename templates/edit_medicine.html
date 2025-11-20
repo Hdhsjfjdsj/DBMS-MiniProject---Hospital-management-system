@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Edit Medicine</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="med_name" class="form-label">Medicine Name</label>
+      <input id="med_name" name="med_name" class="form-control" value="{{ med.MedName }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="expiry_date" class="form-label">Expiry Date</label>
+      <input id="expiry_date" name="expiry_date" class="form-control" type="date" value="{{ med.ExpiryDate }}">
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="/medicines">Cancel</a>
+  </form>
+{% endblock %}

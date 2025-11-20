@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Add New Prescription</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="eid" class="form-label">Doctor</label>
+                <select class="form-control" id="eid" name="eid" required>
+                    {% if doctors is defined and doctors %}
+                        <option value="">Select Doctor</option>
+                        {% for doctor in doctors %}
+                        <option value="{{ doctor.EID }}">Dr. {{ doctor.FirstName }} {{ doctor.LastName }}</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="">No doctors available</option>
+                    {% endif %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="pid" class="form-label">Patient</label>
+                <select class="form-control" id="pid" name="pid" required>
+                    {% if patients is defined and patients %}
+                        <option value="">Select Patient</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient.PID }}">{{ patient.FirstName }} {{ patient.LastName }}</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="">No patients available</option>
+                    {% endif %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="medid" class="form-label">Medicine</label>
+                <select class="form-control" id="medid" name="medid" required>
+                    {% if medicines is defined and medicines %}
+                        <option value="">Select Medicine</option>
+                        {% for medicine in medicines %}
+                        <option value="{{ medicine.MedID }}">{{ medicine.MedName }}</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="">No medicines available</option>
+                    {% endif %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="prescription_date" class="form-label">Prescription Date</label>
+                <input type="date" class="form-control" id="prescription_date" name="prescription_date" required>
+            </div>
+            <div class="mb-3">
+                <label for="dosage" class="form-label">Dosage</label>
+                <input type="text" class="form-control" id="dosage" name="dosage" placeholder="e.g., 500mg twice daily">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Prescription</button>
+            <a href="/prescriptions" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

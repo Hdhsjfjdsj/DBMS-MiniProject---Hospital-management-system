@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Bill Management</h2>
+    <a href="/bills/add" class="btn btn-primary">Add New Bill</a>
+</div>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Bill ID</th>
+            <th>Amount</th>
+            <th>Bill Date</th>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Doctor</th>
+            <th>Doctor Dept</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill.BID }}</td>
+            <td>${{ bill.Amount }}</td>
+            <td>{{ bill.BillDate }}</td>
+            <td>{{ bill.PID }}</td>
+            <td>{{ bill.FirstName }} {{ bill.LastName }}</td>
+            <td>{{ bill.DoctorName if bill.DoctorName else '-' }}</td>
+            <td>{{ bill.DoctorDept if bill.DoctorDept else '-' }}</td>
+            <td>
+                <a href="/bills/delete/{{ bill.BID }}" class="btn btn-sm btn-danger" 
+                   onclick="return confirm('Are you sure you want to delete this bill?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

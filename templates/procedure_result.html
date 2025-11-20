@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">{{ title }}</h4>
+    </div>
+    <div class="card-body">
+      {% if message %}
+        <div class="alert alert-success">{{ message|safe }}</div>
+      {% endif %}
+
+      {% if data %}
+        <div class="row">
+          {% for k, v in data.items() %}
+            <div class="col-sm-3 text-muted"><strong>{{ k }}</strong></div>
+            <div class="col-sm-9">{{ v if v is not none else '-' }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if rows %}
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered">
+            <thead class="table-light">
+              <tr>
+                {% for h in headers %}
+                  <th>{{ h }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  {% for val in r.values() %}
+                    <td>{{ val if val is not none else '-' }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+
+      <a href="{{ back_url or '/' }}" class="btn btn-secondary mt-3">Back</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

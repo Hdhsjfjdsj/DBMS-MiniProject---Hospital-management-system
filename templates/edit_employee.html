@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Edit Employee {{ employee.EID }}</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="first_name" class="form-label">First Name</label>
+      <input id="first_name" title="First name" placeholder="First name" class="form-control" name="first_name" value="{{ employee.FirstName }}">
+    </div>
+    <div class="mb-3">
+      <label for="last_name" class="form-label">Last Name</label>
+      <input id="last_name" title="Last name" placeholder="Last name" class="form-control" name="last_name" value="{{ employee.LastName }}">
+    </div>
+    <div class="mb-3">
+      <label for="sex" class="form-label">Sex</label>
+      <select id="sex" title="Sex" class="form-control" name="sex">
+        <option value="M" {% if employee.Sex=='M' %}selected{% endif %}>M</option>
+        <option value="F" {% if employee.Sex=='F' %}selected{% endif %}>F</option>
+        <option value="O" {% if employee.Sex=='O' %}selected{% endif %}>O</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" href="/employees">Cancel</a>
+  </form>
+{% endblock %}

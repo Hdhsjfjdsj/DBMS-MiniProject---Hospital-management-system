@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Patient - Doctor Assignments</h2>
+  <div class="mb-3">
+    <a class="btn btn-primary" href="/patientdoctor/add">Assign Doctor</a>
+  </div>
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead>
+          <tr>
+            {% for k in rows[0].keys() %}
+              <th>{{ k }}</th>
+            {% endfor %}
+            <th>Doctor (Dept)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            {% for v in r.values() %}
+              <td>{{ v }}</td>
+            {% endfor %}
+            <td>{{ r.DoctorName or '-' }}{% if r.DoctorDept %} ({{ r.DoctorDept }}){% endif %}</td>
+            <td>
+              <a class="btn btn-sm btn-danger" href="/patientdoctor/delete?pid={{ r.PID }}&eid={{ r.EID }}" onclick="return confirm('Remove assignment?')">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No patient-doctor assignments found.</p>
+  {% endif %}
+  <a href="/">Back to dashboard</a>
+{% endblock %}
